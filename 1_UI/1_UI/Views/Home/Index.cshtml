@@ -1,0 +1,92 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+
+
+<h2>Alertas</h2>
+@await Component.InvokeAsync("Alert", new AlertViewModel {
+Type = "success",
+    Message = "Registro salvo com sucesso!",
+    Timeout = 4000
+})
+
+@await Component.InvokeAsync("Alert", new AlertViewModel {
+    Type = "warning",
+    Message = "Atenção! Há campos pendentes.",
+})
+
+@await Component.InvokeAsync("Alert", new AlertViewModel {
+    Type = "error",
+    Message = "Erro ao salvar o registro.",
+    Dismissible = false
+})
+
+
+
+
+<h2>Bem-vindo ao painel</h2>
+
+
+@await Component.InvokeAsync("Card", new { titulo = "Resumo de vendas", conteudo = "<p>R$ 22.300 hoje</p>" })
+
+@await Component.InvokeAsync("Card", new { titulo = "Usuários online", conteudo = "<p>142 usuários conectados</p>" })
+
+@await Component.InvokeAsync("Card", new { titulo = "Resumo de vendas", conteudo = "<p>R$ 22.300 hoje</p>" })
+
+@await Component.InvokeAsync("Card", new { titulo = "Usuários online", conteudo = "<p>142 usuários conectados</p>" })
+
+@await Component.InvokeAsync("Card", new { titulo = "Resumo de vendas", conteudo = "<p>R$ 22.300 hoje</p>" })
+
+@await Component.InvokeAsync("Card", new { titulo = "Usuários online", conteudo = "<p>142 usuários conectados</p>" })
+
+@await Component.InvokeAsync("Card", new { titulo = "Resumo de vendas", conteudo = "<p>R$ 22.300 hoje</p>" })
+
+@await Component.InvokeAsync("Card", new { titulo = "Usuários online", conteudo = "<p>142 usuários conectados</p>" })
+
+@await Component.InvokeAsync("Card", new { titulo = "Resumo de vendas", conteudo = "<p>R$ 22.300 hoje</p>" })
+
+@await Component.InvokeAsync("Card", new { titulo = "Usuários online", conteudo = "<p>142 usuários conectados</p>" })
+
+@await Component.InvokeAsync("Card", new { titulo = "Resumo de vendas", conteudo = "<p>R$ 22.300 hoje</p>" })
+
+@await Component.InvokeAsync("Card", new { titulo = "Usuários online", conteudo = "<p>142 usuários conectados</p>" })
+
+<button type="submit" value="1" onclick="$('#conteudo').load('/home/Index2')">Click</button>
+
+<button onclick="openModal('Aviso', 'Olá! Isso é um modal padronizado.')">
+    Abrir Modal
+</button>
+
+<button onclick="openModal('Detalhes do Produto', '<strong>Nome:</strong> Teclado<br><strong>Preço:</strong> R$ 200,00')">
+    Ver Produto
+</button>
+
+<button onclick="
+    openModal(
+        'Excluir Item',
+        'Tem certeza que deseja excluir?',
+        'Excluir',
+        'alert(`deletado`)',
+        'Cancelar',
+        'console.log(`Cancelado`)'
+    )">
+    Deletar
+</button>
+
+<button onclick="openWizard()">Abrir Wizard</button>
+
+<button onclick="confirmDialog(
+        'Excluir item',
+        'Tem certeza que deseja excluir o item 154?',
+        'deleteItem(154)'
+    )">
+    Deletar
+</button>
+
+
+<script src="~/js/component_functions.js"></script>

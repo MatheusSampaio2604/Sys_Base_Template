@@ -1,0 +1,80 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model UserNotificationsViewModel
+
+<div class="notification-area" id="notifications-component">
+
+    <div>
+        <div class="dropdown dropdown-center">
+            <a class="btn dropdown-toggle notification-icon" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                🔔 @Model.UnreadCount
+            </a>
+            <div class="dropdown-menu" style="width:max-content;">
+                @if (Model.UnreadCount > 0)
+                {
+                    @if (Model.HighPriority)
+                    {
+                        <div class="alert alert-dismissible alert-danger">
+                            Você possui notificações urgentes!
+                        </div>
+                        <hr class="dropdown-divider" />
+
+                    }
+
+                    @if (Model.UnreadNotifications.Any())
+                    {
+                        <button class="btn btn-primary btn-sm text-center w-100 " onclick="markAll(10)">
+                            Reconhecer todas
+                        </button>
+                        <hr class="dropdown-divider" />
+                    }
+                    <ul class="list-group mt-1">
+                        @foreach (var n in Model.UnreadNotifications)
+                        {
+                            <li class="list-group-item d-flex justify-content-between">
+                                @n.Message
+                                <button class="btn btn-sm"
+                                        onclick="markOne(@n.Id)">
+                                    ✔
+                                </button>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <div class="text-center m-3">
+                        <h4>Sem notificações pendentes!</h4>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+
+        function markOne(id) {
+            fetch(`/notification/mark-read/${id}`, { method: 'POST' })
+                .then(() => reloadComponent());
+        }
+
+        function markAll(userId) {
+            fetch(`/notification/mark-all/${userId}`, { method: 'POST' })
+                .then(() => reloadComponent());
+        }
+
+        function reloadComponent() {
+            fetch('/Component/UserNotifications?userId=10')
+                .then(resp => resp.text())
+                .then(html => {
+                    document.getElementById('notifications-component').outerHTML = html;
+                });
+        }
+    </script>
+}

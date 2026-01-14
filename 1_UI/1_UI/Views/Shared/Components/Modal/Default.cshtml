@@ -1,0 +1,55 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model ModalViewModel
+
+<div class="modal fade" id="globalModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">@Model.Title</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                @Html.Raw(Model.BodyHtml)
+            </div>
+
+            @if (Model.HasAction)
+            {
+                <div class="modal-footer">
+
+                    @if (Model.PrimaryButtonText != null)
+                    {
+                        <button class="btn btn-primary"
+                                onclick="@Model.PrimaryButtonAction">
+                            @Model.PrimaryButtonText
+                        </button>
+                    }
+
+                    @if (Model.SecondaryButtonText != null)
+                    {
+                        <button class="btn btn-secondary"
+                                onclick="@Model.SecondaryButtonAction">
+                            @Model.SecondaryButtonText
+                        </button>
+                    }
+
+                </div>
+            }
+            else
+            {
+                <div class="modal-footer">
+                    <button class="btn btn-dark" data-bs-dismiss="modal">
+                        Fechar
+                    </button>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

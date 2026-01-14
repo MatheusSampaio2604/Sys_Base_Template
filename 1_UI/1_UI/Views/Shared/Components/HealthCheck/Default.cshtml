@@ -1,0 +1,42 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model HealthCheckViewModel
+
+<ul class="list-group">
+
+    @if (!Model.Servers.Any())
+    {
+        <li class="list-group-item">No servers configured.</li>
+    }
+    else
+    {
+        foreach (var server in Model.Servers)
+        {
+            @* bool isDown = server.Status == "DOWN"; *@
+
+            <li class="list-group-item d-flex justify-content-between align-content-center">
+
+                <span class="">
+                    @server.Name
+                </span>
+
+                @if (server.Status == "UP")
+                {
+                    <span class="badge bg-success ">🟢 Online</span>
+                }
+                else
+                {
+                    <span class="badge bg-danger ">🔴 Offline</span>
+                }
+
+            </li>
+        }
+    }
+
+
+
+</ul>

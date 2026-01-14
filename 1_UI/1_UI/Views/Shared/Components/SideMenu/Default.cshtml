@@ -1,0 +1,31 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
+<nav class="p-1 border-start border-end navbar" style="min-width: 200px;">
+    <ul class="nav flex-row">
+        <li class="nav-item">
+            <a class="nav-link nav @((action == "Index" && controller == "Home") ? "active" : "")" asp-action="Index" asp-controller="Home">Dashboard</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link @((action == "Index" && controller == "Mixing") ? "active" : "")" asp-area="" asp-controller="Mixing" asp-action="Index"><i class="fa fa-solid fa-list"></i> Mixing</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link @((action == "Historical" && controller == "Mixing") ? " active" : "")" asp-area="" asp-controller="Mixing" asp-action="Historical"><i class="fa fa-solid fa-list"></i> Historical</a>
+        </li>
+
+        @* @if (!Context.IsUserOperator() && !Context.IsUserViewer())
+        { *@
+        <li class="nav-item">
+            <a class="nav-link @((action == "Configurations" && controller == "Parameters") ? " active" : "")" asp-area="" asp-controller="Parameters" asp-action="Configurations"><i class="fa fa-solid fa-list"></i> Configurations</a>
+        </li>
+        @* } *@
+    </ul>
+</nav>

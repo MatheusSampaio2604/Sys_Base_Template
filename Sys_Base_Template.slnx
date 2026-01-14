@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/1_UI/">
+    <Project Path="1_UI/1_UI/1_UI.csproj" Id="cbb504b9-36dd-48d5-b7f5-9e293f869b80" />
+    <Project Path="1_UI/2_SERVICES/2_SERVICES.csproj" Id="1c297c9e-19b3-4db0-92bc-f849669d7f2a" />
+  </Folder>
+  <Folder Name="/2_API/">
+    <Project Path="2_API/1_API/1_API.csproj" Id="34427317-ddc9-4d3d-938b-9252c04acab8" />
+    <Project Path="2_API/2_Application/2_APPLICATION.csproj" Id="f002aa79-6917-4ff0-b1b8-328add7b76b7" />
+    <Project Path="2_API/3_DOMAIN/3_DOMAIN.csproj" Id="6caa55ca-4585-4b4f-bfbf-a9123513069b" />
+    <Project Path="2_API/4_INFRASTRUCTURE/4_INFRASTRUCTURE.csproj" Id="44a866b8-2cf3-4094-98f4-b546b1344828" />
+  </Folder>
+  <Folder Name="/3_COMMON/">
+    <Project Path="3_COMMON/UTILS/UTILS.csproj" Id="a47e86f3-6ab0-4e07-885e-8e33019df6a6" />
+  </Folder>
+</Solution>

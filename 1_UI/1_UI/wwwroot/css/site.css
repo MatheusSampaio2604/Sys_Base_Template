@@ -1,0 +1,98 @@
+/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+/*********************Generic Options/*********************/
+
+:root {
+    --bg-color: #ffffff;
+    --text-color: #111111;
+    --card-header: #328134;
+    --nav-hover: #4c5761;
+    --card-bg: #ffffff;
+    --border-color: #dddddd;
+    --dark-text-color: #eaeaea;
+}
+
+[data-theme="dark"] {
+    --bg-color: #4c5761;
+    --text-color: #eaeaea;
+    --card-header: #8e600d;
+    --nav-hover: #8e600d;
+    --card-bg: #1e1e1e;
+    --border-color: #444444;
+    --dark-text-color: #eaeaea;
+}
+
+/*********************End Generic Options/*********************/
+
+
+html, body {
+    height: 100%;
+}
+
+
+body {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+.main-wrapper {
+    flex: 1;
+}
+
+.card,
+.modal-body,
+.modal-footer {
+    background: var(--card-bg) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-color);
+}
+
+.card-header,
+.modal-header {
+    background-color: var(--card-header);
+}
+
+header,
+footer,
+header .dropdown-menu {
+    background-color: #121212;
+}
+
+    header .dropdown-divider {
+        background-color: var(--dark-text-color);
+    }
+
+    header nav .nav-link:hover,
+    header .btn:hover,
+    header .dropdown-item:hover,
+    header nav .active:hover,
+    header nav .active,
+    header .dropdown-item,
+    header .dropdown-menu,
+    header nav .nav-link,
+    header .btn,
+    header,
+    footer {
+        color: var(--dark-text-color);
+    }
+
+        header .dropdown-item:hover,
+        header nav .nav-item:hover,
+        header .btn:hover,
+        header nav .active {
+            background-color: var(--nav-hover);
+        }
+
+        header nav .active {
+            background-color: #535353;
+        }
+
+        header .dropdown-item:hover,
+        header nav .nav-item:hover,
+        header .btn:hover,
+        header nav .active {
+            border-radius: 5px;
+        }

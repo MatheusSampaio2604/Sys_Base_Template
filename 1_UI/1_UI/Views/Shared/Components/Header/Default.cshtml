@@ -1,0 +1,28 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<header class="d-flex justify-content-between align-items-center pb-1 pt-1 ps-3 pe-3 border-bottom">
+    <div><h3>@ViewData["Title"]</h3></div>
+    @await Component.InvokeAsync("SideMenu")
+    @await Component.InvokeAsync("UserBar")
+    @await Component.InvokeAsync("Notifications", new { userId = 10 })
+
+    <div class="health-check-area">
+
+        <div>
+            <div class="dropdown dropdown-center">
+                <a class="btn dropdown-toggle " href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Health
+                </a>
+                <div class="dropdown-menu" style="width:max-content;" id="health-check-component">
+                    @await Component.InvokeAsync("HealthCheck")
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @await Html.PartialAsync("_ThemeSwitcher")
+</header>
